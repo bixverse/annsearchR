@@ -8,7 +8,7 @@
 # one Tahoe-100M plate in the same layout (prep_tahoe.R), searched at k = 15,
 # the usual single cell neighbourhood size.
 #
-# One build per library at matched parameters (HNSW M = 16,
+# One build per library (bar BiocNeighbors) at matched parameters (HNSW M = 16,
 # ef_construction = 200; Annoy 50 trees), then the search-time knob is swept.
 # Compare libraries at equal recall, not at equal settings: the summary gives
 # the best queries per second each library reaches at recall >= 0.9 / 0.95 /
@@ -18,7 +18,7 @@
 # (annoy_search.cpp), save cost included.
 # FNN and RANN are exact kd-trees and run on a query subset; QPS normalises.
 # BiocNeighbors bakes the search knob into the prebuilt index, so its HNSW and
-# Annoy get one matched point each rather than a sweep.
+# Annoy are rebuilt for every point. The summary reports the first build.
 
 # setup ------------------------------------------------------------------------
 
@@ -125,6 +125,31 @@ sweep_point <- function(library, method, build_s, param, query, rows) {
 all_rows <- seq_len(n_query)
 annsearchR::ann_set_threads(threads)
 rcpphnsw_threads <- if (threads == 1L) 0L else threads
+
+# BiocNeighbors fixes the search knob at build time, so every point rebuilds.
+# Saving and reloading is no way round it: HNSW comes back with ef = 10.
+bioc_sweep_point <- function(method, param, bnparam) {
+  b <- timed_build(
+    sprintf("BiocNeighbors %s", method),
+    BiocNeighbors::buildIndex(ds$train, BNPARAM = bnparam)
+  )
+  sweep_point(
+    "BiocNeighbors",
+    method,
+    b$build_s,
+    param,
+    \() {
+      BiocNeighbors::queryKNN(
+        b$index,
+        ds$test,
+        k = k,
+        get.distance = FALSE,
+        num.threads = threads
+      )$index
+    },
+    all_rows
+  )
+}
 
 # exact ------------------------------------------------------------------------
 
@@ -261,33 +286,19 @@ hnsw <- c(
   })
 )
 
-bioc_ef <- 80L
-b <- timed_build(
-  "BiocNeighbors hnsw",
-  BiocNeighbors::buildIndex(
-    ds$train,
-    BNPARAM = BiocNeighbors::HnswParam(
-      nlinks = hnsw_m,
-      ef.construction = hnsw_efc,
-      ef.search = bioc_ef
+hnsw <- c(
+  hnsw,
+  lapply(ef_grid, \(ef) {
+    bioc_sweep_point(
+      "hnsw",
+      sprintf("ef=%d", ef),
+      BiocNeighbors::HnswParam(
+        nlinks = hnsw_m,
+        ef.construction = hnsw_efc,
+        ef.search = ef
+      )
     )
-  )
-)
-hnsw[[length(hnsw) + 1L]] <- sweep_point(
-  "BiocNeighbors",
-  "hnsw",
-  b$build_s,
-  sprintf("ef=%d", bioc_ef),
-  \() {
-    BiocNeighbors::queryKNN(
-      b$index,
-      ds$test,
-      k = k,
-      get.distance = FALSE,
-      num.threads = threads
-    )$index
-  },
-  all_rows
+  })
 )
 
 # annoy ------------------------------------------------------------------------
@@ -359,32 +370,15 @@ annoy <- c(
   })
 )
 
-bioc_sk <- k * annoy_trees * 10L
-b <- timed_build(
-  "BiocNeighbors annoy",
-  BiocNeighbors::buildIndex(
-    ds$train,
-    BNPARAM = BiocNeighbors::AnnoyParam(
-      ntrees = annoy_trees,
-      search.mult = bioc_sk / k
+annoy <- c(
+  annoy,
+  lapply(search_k_grid, \(sk) {
+    bioc_sweep_point(
+      "annoy",
+      sprintf("search_k=%d", sk),
+      BiocNeighbors::AnnoyParam(ntrees = annoy_trees, search.mult = sk / k)
     )
-  )
-)
-annoy[[length(annoy) + 1L]] <- sweep_point(
-  "BiocNeighbors",
-  "annoy",
-  b$build_s,
-  sprintf("search_k=%d", bioc_sk),
-  \() {
-    BiocNeighbors::queryKNN(
-      b$index,
-      ds$test,
-      k = k,
-      get.distance = FALSE,
-      num.threads = threads
-    )$index
-  },
-  all_rows
+  })
 )
 
 # ivf --------------------------------------------------------------------------
