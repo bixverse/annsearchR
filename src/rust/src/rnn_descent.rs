@@ -1,7 +1,7 @@
 //! Relative NN-Descent: builds and prunes a navigable graph in one pass.
 
-use ann_search_rs::prelude::parse_annsearch_verbosity;
-use ann_search_rs::{build_rnn_descent_index, query_rnn_descent_index, query_rnn_descent_self};
+use ann_search_cpu::prelude::parse_annsearch_verbosity;
+use ann_search_cpu::{build_rnn_descent_index, query_rnn_descent_index, query_rnn_descent_self};
 use extendr_api::prelude::*;
 use extendr_api::Result;
 

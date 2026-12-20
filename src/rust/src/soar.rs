@@ -1,10 +1,10 @@
 //! SOAR: IVF where every point also lands in a second cell, picked by a rule
 //! that accounts for its residual in the first. No Manhattan.
 
-use ann_search_rs::prelude::parse_annsearch_verbosity;
-use ann_search_rs::prelude::SoarRule;
-use ann_search_rs::utils::k_means_utils::{DEFAULT_ORTHOGONAL_LAMBDA, DEFAULT_SHIFT_MU};
-use ann_search_rs::{build_soar_index, query_soar_index, query_soar_self};
+use ann_search_core::utils::k_means_utils::{DEFAULT_ORTHOGONAL_LAMBDA, DEFAULT_SHIFT_MU};
+use ann_search_cpu::prelude::parse_annsearch_verbosity;
+use ann_search_cpu::prelude::SoarRule;
+use ann_search_cpu::{build_soar_index, query_soar_index, query_soar_self};
 use extendr_api::prelude::*;
 use extendr_api::{Error, Result};
 

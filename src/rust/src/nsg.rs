@@ -1,7 +1,7 @@
 //! NSG: refines an NN-Descent kNN graph into a sparse monotonic one.
 
-use ann_search_rs::prelude::parse_annsearch_verbosity;
-use ann_search_rs::{build_nsg_index, query_nsg_index, query_nsg_self};
+use ann_search_cpu::prelude::parse_annsearch_verbosity;
+use ann_search_cpu::{build_nsg_index, query_nsg_index, query_nsg_self};
 use extendr_api::prelude::*;
 use extendr_api::Result;
 

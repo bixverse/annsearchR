@@ -1,8 +1,8 @@
 //! Brute-force index. Exact by construction, and the ground truth the
 //! approximate indices are measured against.
 
-use ann_search_rs::prelude::parse_annsearch_verbosity;
-use ann_search_rs::{build_exhaustive_index, query_exhaustive_index, query_exhaustive_self};
+use ann_search_cpu::prelude::parse_annsearch_verbosity;
+use ann_search_cpu::{build_exhaustive_index, query_exhaustive_index, query_exhaustive_self};
 use extendr_api::prelude::*;
 use extendr_api::Result;
 

@@ -1,8 +1,8 @@
 //! Ball tree: nested hyperspheres, pruned by the triangle inequality. The
 //! search budget makes it approximate. No Manhattan.
 
-use ann_search_rs::prelude::parse_annsearch_verbosity;
-use ann_search_rs::{build_balltree_index, query_balltree_index, query_balltree_self};
+use ann_search_cpu::prelude::parse_annsearch_verbosity;
+use ann_search_cpu::{build_balltree_index, query_balltree_index, query_balltree_self};
 use extendr_api::prelude::*;
 use extendr_api::Result;
 

@@ -1,8 +1,8 @@
 //! Multi-probe LSH over random projections. Cheapest build here, weakest
 //! recall per unit of query time. No Manhattan.
 
-use ann_search_rs::prelude::parse_annsearch_verbosity;
-use ann_search_rs::{build_lsh_index, query_lsh_index, query_lsh_self};
+use ann_search_cpu::prelude::parse_annsearch_verbosity;
+use ann_search_cpu::{build_lsh_index, query_lsh_index, query_lsh_self};
 use extendr_api::prelude::*;
 use extendr_api::Result;
 

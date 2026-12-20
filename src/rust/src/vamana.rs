@@ -1,8 +1,8 @@
 //! Vamana: the flat graph from DiskANN, pruned in two passes with the
 //! relaxed-neighbour rule.
 
-use ann_search_rs::prelude::parse_annsearch_verbosity;
-use ann_search_rs::{build_vamana_index, query_vamana_index, query_vamana_self};
+use ann_search_cpu::prelude::parse_annsearch_verbosity;
+use ann_search_cpu::{build_vamana_index, query_vamana_index, query_vamana_self};
 use extendr_api::prelude::*;
 use extendr_api::Result;
 

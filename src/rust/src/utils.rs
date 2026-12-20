@@ -1,7 +1,7 @@
 //! Helpers outside any single index: k-means parameters and recall against
 //! ground truth.
 
-use ann_search_rs::prelude::KMeansTrainingParams;
+use ann_search_cpu::prelude::KMeansTrainingParams;
 use extendr_api::prelude::*;
 use extendr_api::{Error, Result};
 use rayon::prelude::*;

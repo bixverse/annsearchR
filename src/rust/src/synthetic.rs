@@ -1,10 +1,10 @@
 //! Synthetic dataset generators.
 //!
-//! Thin wrappers over `ann_search_rs::synthetic`. They generate in f32, as the
+//! Thin wrappers over `ann_search_synthetic`. They generate in f32, as the
 //! Python bindings and the gridsearch examples do, so all three see identical
 //! points for a given seed. The upcast to R doubles is exact.
 
-use ann_search_rs::synthetic::{
+use ann_search_synthetic::{
     generate_cell_embeddings, generate_clustered_data, generate_clustered_data_high_dim,
     generate_low_rank_rotated_data, subsample_with_noise,
 };

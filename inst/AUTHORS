@@ -17,7 +17,28 @@ License:     MIT OR Apache-2.0
 
 -------------------------------------------------------------
 
-Name:        ann-search-rs
+Name:        ann-search-core
+Repository:  https://github.com/bixverse/ann-search-rs
+Authors:     Gregor Lueg
+License:     MIT
+
+-------------------------------------------------------------
+
+Name:        ann-search-cpu
+Repository:  https://github.com/bixverse/ann-search-rs
+Authors:     Gregor Lueg
+License:     MIT
+
+-------------------------------------------------------------
+
+Name:        ann-search-simd
+Repository:  https://github.com/bixverse/ann-search-rs
+Authors:     Gregor Lueg
+License:     MIT
+
+-------------------------------------------------------------
+
+Name:        ann-search-synthetic
 Repository:  https://github.com/bixverse/ann-search-rs
 Authors:     Gregor Lueg
 License:     MIT

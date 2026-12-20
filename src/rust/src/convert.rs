@@ -4,7 +4,7 @@
 //! back ragged (`Vec<Vec<_>>`, rows can be short) and leave as dense
 //! column-major R matrices with 1-based indices.
 
-use ann_search_rs::prelude::{AnnSearchErrors, KnnGraph, KNN_GRAPH_EMPTY};
+use ann_search_cpu::prelude::{AnnSearchErrors, KnnGraph, KNN_GRAPH_EMPTY};
 use extendr_api::prelude::*;
 use extendr_api::Error;
 use num_traits::{AsPrimitive, Float};
