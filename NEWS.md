@@ -1,3 +1,10 @@
+# annsearchR 0.5.0
+
+- Built on ann-search-rs 0.15.0. Indices saved with 0.4.0 still load.
+- IVF, SOAR and KMKNN seed their centroids differently with up to 200 cells
+  (`nlist`), so IVF and SOAR results can differ at the same seed.
+- Distances can differ at rounding level at the same seed.
+
 # annsearchR 0.4.0
 
 - Built on ann-search-rs 0.14.0. Faster NN-Descent builds and queries, and
