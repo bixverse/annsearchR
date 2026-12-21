@@ -67,7 +67,7 @@ found.
 
 truth <- ExhaustiveIndex$new(train)$predict(query, k = 10L)$idx
 knn_recall(truth, res$idx)
-#> [1] 0.986
+#> [1] 0.9856
 ```
 
 Brute force is no slouch here either: it is SIMD accelerated,
@@ -93,10 +93,10 @@ for (ef in c(10L, 20L, 50L, 100L)) {
     t
   ))
 }
-#> ef_search =  10   recall 0.848   0.003s
-#> ef_search =  20   recall 0.937   0.004s
-#> ef_search =  50   recall 0.986   0.007s
-#> ef_search = 100   recall 0.995   0.011s
+#> ef_search =  10   recall 0.846   0.002s
+#> ef_search =  20   recall 0.938   0.005s
+#> ef_search =  50   recall 0.986   0.008s
+#> ef_search = 100   recall 0.995   0.012s
 ```
 
 The knobs per index:
@@ -151,20 +151,20 @@ comparison <- do.call(
 )
 comparison
 #>         index build_s query_s recall
-#> 1  exhaustive   0.003   0.018  1.000
-#> 2       kmknn   0.093   0.004  1.000
-#> 3       annoy   0.035   0.013  1.000
-#> 4      kdtree   0.058   0.011  0.999
-#> 5    balltree   0.019   0.004  0.932
-#> 6        hnsw   0.571   0.007  0.986
-#> 7         ivf   0.092   0.003  0.986
-#> 8        soar   0.103   0.006  0.998
-#> 9         lsh   0.011   0.008  0.973
-#> 10  nndescent   0.281   0.003  0.813
-#> 11     vamana   0.902   0.011  0.999
-#> 12      pipnn   0.267   0.008  0.996
-#> 13        nsg   6.896   0.012  0.999
-#> 14 rnndescent   0.436   0.016  0.992
+#> 1  exhaustive   0.003   0.016  1.000
+#> 2       kmknn   0.067   0.005  1.000
+#> 3       annoy   0.043   0.015  1.000
+#> 4      kdtree   0.072   0.013  0.999
+#> 5    balltree   0.024   0.005  0.932
+#> 6        hnsw   0.666   0.008  0.986
+#> 7         ivf   0.064   0.004  0.996
+#> 8        soar   0.073   0.007  0.999
+#> 9         lsh   0.017   0.012  0.973
+#> 10  nndescent   0.347   0.003  0.813
+#> 11     vamana   1.097   0.012  0.999
+#> 12      pipnn   0.245   0.010  0.996
+#> 13        nsg   8.260   0.015  0.999
+#> 14 rnndescent   0.482   0.013  0.992
 ```
 
 These are default settings on small, easy data with two threads, so read
@@ -182,8 +182,8 @@ What each family does:
   thread the two were level, so time both on your data.
 - **Graphs:** `HnswIndex`, `VamanaIndex`, `PipnnIndex`, `NsgIndex` and
   `RnnDescentIndex` build a navigable neighbour graph and walk it. PiPNN
-  skips the beam searches during the build, so it builds 4 to 9x faster
-  than HNSW, for 6 to 33% fewer queries per second. `NNDescentIndex`
+  skips the beam searches during the build, so it builds 5 to 9x faster
+  than HNSW, for up to 31% fewer queries per second. `NNDescentIndex`
   builds the kNN graph directly, which makes it the one to use when you
   want the graph of the data itself (see below). In the benchmarks HNSW
   and NN-Descent traded the lead on queries per second.

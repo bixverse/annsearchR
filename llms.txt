@@ -40,8 +40,8 @@ builds it directly, without keeping an index.
 
 At equal recall on the [ann-benchmarks](https://ann-benchmarks.com)
 datasets, annsearchR’s HNSW runs about 2x the queries per second of
-RcppHNSW with 10 threads and 3.8 to 4.2x on one thread. NN-Descent is 6
-to 63x faster than rnndescent and Annoy 1.5 to 3.7x faster than
+RcppHNSW with 10 threads and 3.7 to 4.0x on one thread. NN-Descent is 3
+to 54x faster than rnndescent and Annoy 1.4 to 3.3x faster than
 RcppAnnoy. The full comparison against RcppHNSW, RcppAnnoy,
 BiocNeighbors, rnndescent, FNN and RANN on Fashion-MNIST and SIFT-128 is
 in the [benchmarks

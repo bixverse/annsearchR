@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">annsearchR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,7 +70,7 @@
       <img src="../logo.png" class="logo" alt=""><h1>Getting started with annsearchR</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-12-06</p>
+      <p class="date">2026-12-21</p>
 
       <small class="dont-index">Source: <a href="https://github.com/bixverse/annsearchR/blob/main/vignettes/annsearchR.qmd" class="external-link"><code>vignettes/annsearchR.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -122,7 +122,7 @@
 <div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">truth</span> <span class="op">&lt;-</span> <span class="va"><a href="../reference/ExhaustiveIndex.html">ExhaustiveIndex</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span><span class="va">train</span><span class="op">)</span><span class="op">$</span><span class="fu">predict</span><span class="op">(</span><span class="va">query</span>, k <span class="op">=</span> <span class="fl">10L</span><span class="op">)</span><span class="op">$</span><span class="va">idx</span></span>
 <span><span class="fu"><a href="../reference/knn_recall.html">knn_recall</a></span><span class="op">(</span><span class="va">truth</span>, <span class="va">res</span><span class="op">$</span><span class="va">idx</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.986</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.9856</span></span></code></pre></div>
 </div>
 <p>Brute force is no slouch here either: it is SIMD accelerated, multi-threaded and, on macOS, runs large batches through Apple Accelerate. Up to a few hundred thousand points it’s worth timing before reaching for anything approximate.</p>
 </section><section class="level2"><h2 id="tune-at-query-time">Tune at query time<a class="anchor" aria-label="anchor" href="#tune-at-query-time"></a>
@@ -140,10 +140,10 @@
 <span>    <span class="va">t</span></span>
 <span>  <span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span></span>
-<span><span class="co">#&gt; ef_search =  10   recall 0.848   0.003s</span></span>
-<span><span class="co">#&gt; ef_search =  20   recall 0.937   0.004s</span></span>
-<span><span class="co">#&gt; ef_search =  50   recall 0.986   0.007s</span></span>
-<span><span class="co">#&gt; ef_search = 100   recall 0.995   0.011s</span></span></code></pre></div>
+<span><span class="co">#&gt; ef_search =  10   recall 0.846   0.002s</span></span>
+<span><span class="co">#&gt; ef_search =  20   recall 0.938   0.005s</span></span>
+<span><span class="co">#&gt; ef_search =  50   recall 0.986   0.008s</span></span>
+<span><span class="co">#&gt; ef_search = 100   recall 0.995   0.012s</span></span></code></pre></div>
 </div>
 <p>The knobs per index:</p>
 <table class="table caption-top">
@@ -229,20 +229,20 @@
 <span><span class="op">)</span></span>
 <span><span class="va">comparison</span></span>
 <span><span class="co">#&gt;         index build_s query_s recall</span></span>
-<span><span class="co">#&gt; 1  exhaustive   0.003   0.018  1.000</span></span>
-<span><span class="co">#&gt; 2       kmknn   0.093   0.004  1.000</span></span>
-<span><span class="co">#&gt; 3       annoy   0.035   0.013  1.000</span></span>
-<span><span class="co">#&gt; 4      kdtree   0.058   0.011  0.999</span></span>
-<span><span class="co">#&gt; 5    balltree   0.019   0.004  0.932</span></span>
-<span><span class="co">#&gt; 6        hnsw   0.571   0.007  0.986</span></span>
-<span><span class="co">#&gt; 7         ivf   0.092   0.003  0.986</span></span>
-<span><span class="co">#&gt; 8        soar   0.103   0.006  0.998</span></span>
-<span><span class="co">#&gt; 9         lsh   0.011   0.008  0.973</span></span>
-<span><span class="co">#&gt; 10  nndescent   0.281   0.003  0.813</span></span>
-<span><span class="co">#&gt; 11     vamana   0.902   0.011  0.999</span></span>
-<span><span class="co">#&gt; 12      pipnn   0.267   0.008  0.996</span></span>
-<span><span class="co">#&gt; 13        nsg   6.896   0.012  0.999</span></span>
-<span><span class="co">#&gt; 14 rnndescent   0.436   0.016  0.992</span></span></code></pre></div>
+<span><span class="co">#&gt; 1  exhaustive   0.003   0.016  1.000</span></span>
+<span><span class="co">#&gt; 2       kmknn   0.067   0.005  1.000</span></span>
+<span><span class="co">#&gt; 3       annoy   0.043   0.015  1.000</span></span>
+<span><span class="co">#&gt; 4      kdtree   0.072   0.013  0.999</span></span>
+<span><span class="co">#&gt; 5    balltree   0.024   0.005  0.932</span></span>
+<span><span class="co">#&gt; 6        hnsw   0.666   0.008  0.986</span></span>
+<span><span class="co">#&gt; 7         ivf   0.064   0.004  0.996</span></span>
+<span><span class="co">#&gt; 8        soar   0.073   0.007  0.999</span></span>
+<span><span class="co">#&gt; 9         lsh   0.017   0.012  0.973</span></span>
+<span><span class="co">#&gt; 10  nndescent   0.347   0.003  0.813</span></span>
+<span><span class="co">#&gt; 11     vamana   1.097   0.012  0.999</span></span>
+<span><span class="co">#&gt; 12      pipnn   0.245   0.010  0.996</span></span>
+<span><span class="co">#&gt; 13        nsg   8.260   0.015  0.999</span></span>
+<span><span class="co">#&gt; 14 rnndescent   0.482   0.013  0.992</span></span></code></pre></div>
 </div>
 <p>These are default settings on small, easy data with two threads, so read the table for the shape of things, not as a benchmark. For that, see the <a href="https://bixverse.github.io/annsearchR/articles/benchmarks.html">benchmarks article</a>, which compares annsearchR against RcppHNSW, RcppAnnoy, BiocNeighbors, rnndescent, FNN and RANN at equal recall on Fashion-MNIST and SIFT.</p>
 <p>What each family does:</p>
@@ -250,7 +250,7 @@
 <li>
 <strong>Exact:</strong> <code>ExhaustiveIndex</code> scores every point. <code>KmknnIndex</code> prunes whole k-means clusters by the triangle inequality, with the same answers. With 10 threads KMKNN won on Fashion-MNIST and SIFT, on one thread the two were level, so time both on your data.</li>
 <li>
-<strong>Graphs:</strong> <code>HnswIndex</code>, <code>VamanaIndex</code>, <code>PipnnIndex</code>, <code>NsgIndex</code> and <code>RnnDescentIndex</code> build a navigable neighbour graph and walk it. PiPNN skips the beam searches during the build, so it builds 4 to 9x faster than HNSW, for 6 to 33% fewer queries per second. <code>NNDescentIndex</code> builds the kNN graph directly, which makes it the one to use when you want the graph of the data itself (see below). In the benchmarks HNSW and NN-Descent traded the lead on queries per second.</li>
+<strong>Graphs:</strong> <code>HnswIndex</code>, <code>VamanaIndex</code>, <code>PipnnIndex</code>, <code>NsgIndex</code> and <code>RnnDescentIndex</code> build a navigable neighbour graph and walk it. PiPNN skips the beam searches during the build, so it builds 5 to 9x faster than HNSW, for up to 31% fewer queries per second. <code>NNDescentIndex</code> builds the kNN graph directly, which makes it the one to use when you want the graph of the data itself (see below). In the benchmarks HNSW and NN-Descent traded the lead on queries per second.</li>
 <li>
 <strong>Partitions:</strong> <code>IvfIndex</code> cuts the space into k-means cells and searches the closest <code>nprobe</code> of them. <code>SoarIndex</code> adds a second cell per point. <code>LshIndex</code> buckets points by random projections.</li>
 <li>

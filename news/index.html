@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">annsearchR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,12 @@
       <small>Source: <a href="https://github.com/bixverse/annsearchR/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.5.0" id="annsearchr-050">annsearchR 0.5.0<a class="anchor" aria-label="anchor" href="#annsearchr-050"></a></h2>
+<ul><li>Built on ann-search-rs 0.15.0. Indices saved with 0.4.0 still load.</li>
+<li>IVF, SOAR and KMKNN seed their centroids differently with up to 200 cells (<code>nlist</code>), so IVF and SOAR results can differ at the same seed.</li>
+<li>Distances can differ at rounding level at the same seed.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.4.0" id="annsearchr-040">annsearchR 0.4.0<a class="anchor" aria-label="anchor" href="#annsearchr-040"></a></h2>
 <ul><li>Built on ann-search-rs 0.14.0. Faster NN-Descent builds and queries, and faster IVF and kMkNN queries. Indices saved with 0.3.0 still load.</li>
