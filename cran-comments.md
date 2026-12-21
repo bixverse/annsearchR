@@ -26,10 +26,16 @@ The setup is the same as in 0.1.0:
 - Authors and licences of all vendored crates are in `inst/AUTHORS` and
   referenced from the `Authors@R` and `Copyright` fields.
 
-The tarball is 8.2 MB, almost all of it the vendored crates.
+The tarball is 7.8 MB, almost all of it the vendored crates.
 
 ## R CMD check results
 
-TODO: fill in from the CRAN check workflow and win-builder before submitting.
+0 errors | 0 warnings | 0 notes, apart from the HTML Tidy note on runners
+without `tidy`.
+
+- GitHub Actions: Ubuntu (R release and devel, rustc stable and 1.90.0),
+  macOS arm64 (R release), Windows (R release and devel).
+- Local: macOS arm64, R 4.6.1.
+
 The installed size is 16.5 MB on macOS arm64, of which `libs` is 15.3 MB: the
 statically linked Rust library.
