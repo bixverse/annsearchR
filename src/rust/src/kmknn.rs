@@ -1,8 +1,8 @@
 //! kMkNN: exact search over a k-means partition, pruned by the triangle
 //! inequality. No Manhattan.
 
-use ann_search_rs::prelude::parse_annsearch_verbosity;
-use ann_search_rs::{build_kmknn_index, query_kmknn_index, query_kmknn_self};
+use ann_search_cpu::prelude::parse_annsearch_verbosity;
+use ann_search_cpu::{build_kmknn_index, query_kmknn_index, query_kmknn_self};
 use extendr_api::prelude::*;
 use extendr_api::Result;
 

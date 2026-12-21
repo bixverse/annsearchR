@@ -1,8 +1,8 @@
 //! Annoy: random projection forest. More trees means better recall and a
 //! larger index. No Manhattan.
 
-use ann_search_rs::prelude::parse_annsearch_verbosity;
-use ann_search_rs::{build_annoy_index, query_annoy_index, query_annoy_self};
+use ann_search_cpu::prelude::parse_annsearch_verbosity;
+use ann_search_cpu::{build_annoy_index, query_annoy_index, query_annoy_self};
 use extendr_api::prelude::*;
 use extendr_api::Result;
 

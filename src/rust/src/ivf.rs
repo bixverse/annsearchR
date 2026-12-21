@@ -1,8 +1,8 @@
 //! IVF: inverted file over k-means Voronoi cells. `nlist` sets how finely the
 //! space is cut, `nprobe` how many cells a query visits. No Manhattan.
 
-use ann_search_rs::prelude::parse_annsearch_verbosity;
-use ann_search_rs::{build_ivf_index, query_ivf_index, query_ivf_self};
+use ann_search_cpu::prelude::parse_annsearch_verbosity;
+use ann_search_cpu::{build_ivf_index, query_ivf_index, query_ivf_self};
 use extendr_api::prelude::*;
 use extendr_api::Result;
 

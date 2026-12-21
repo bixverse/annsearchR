@@ -1,31 +1,22 @@
-## Resubmission
+## Update
 
-This is a resubmission. In this version I have:
+This is an update from 0.1.0 to 0.5.0. Versions 0.2.0 to 0.4.0 were only
+released on GitHub and r-universe. User-visible changes since 0.1.0:
 
-- Spelled out all acronyms in the Description (HNSW, IVF, NNDescent) and
-  dropped f32/f64 in favour of plain wording.
-- Reformatted the references as `authors (year) <doi:...>`.
-- Restored the user's `options()` in `inst/benchmarks/bench_ann_benchmarks.R`
-  via `on.exit()` after raising the download timeout.
+- New `PipnnIndex` class and `knn_graph_nndescent()` function.
+- Indices saved to disk with 0.1.0 need rebuilding. `load_ann_index()` stops
+  with an error on them.
+- `NNDescentIndex` takes `epsilon` in place of `ef_search`.
+- The repository and website moved from the GregorLueg GitHub account to the
+  bixverse organisation. The maintainer is unchanged.
 
-## Previous resubmission
+## Reverse dependencies
 
-- Fixed the installation ERROR on Windows. The install also built a helper
-  binary that regenerates the R wrappers, and linking it hit the Windows
-  path length limit. That binary now only builds during development
-  (under roxygen2), never at install.
-- Updated the extendr URL in README.md, which had moved.
-- Removed the ICSI URL from the BallTreeIndex references, which timed out.
-  The citation itself stays.
-
-## Submission
-
-First submission.
+None on CRAN.
 
 ## Rust
 
-The package wraps the Rust crate 'ann-search-rs' via 'extendr'. It follows
-the CRAN guidance for Rust packages:
+The setup is the same as in 0.1.0:
 
 - All crates are vendored in `src/rust/vendor.tar.xz` (xz compressed) and the
   build runs `cargo build --offline -j 2`, so nothing is downloaded at install.
@@ -35,17 +26,17 @@ the CRAN guidance for Rust packages:
 - Authors and licences of all vendored crates are in `inst/AUTHORS` and
   referenced from the `Authors@R` and `Copyright` fields.
 
-The tarball is 8.4 MB, almost all of it the vendored crates (`vendor.tar.xz`
-is 8.2 MB after dropping crates that only compile on platforms CRAN does not
-build for).
+The tarball is 7.8 MB, almost all of it the vendored crates.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 0 notes, apart from the HTML Tidy note on runners
+without `tidy`.
 
-- New submission.
-- Possibly misspelled words in DESCRIPTION: Malkov and Yashunin are author
-  names; HNSW, IVF, NNDescent and Vamana are method names.
+- GitHub Actions: Ubuntu (R release and devel, rustc stable and 1.90.0),
+  macOS arm64 (R release), Windows (R release and devel).
+- win-builder: R-devel.
+- Local: macOS arm64, R 4.6.1.
 
-The installed size is 11.8 MB, of which `libs` is 10.7 MB: the statically
-linked Rust library.
+The installed size is 16.5 MB on macOS arm64, of which `libs` is 15.3 MB: the
+statically linked Rust library.

@@ -1,8 +1,8 @@
 //! Forest of randomised kd spill-trees. Same trade as Annoy, with axis-aligned
 //! splits. Supports Manhattan.
 
-use ann_search_rs::prelude::parse_annsearch_verbosity;
-use ann_search_rs::{build_kd_tree_index, query_kd_tree_index, query_kd_tree_self};
+use ann_search_cpu::prelude::parse_annsearch_verbosity;
+use ann_search_cpu::{build_kd_tree_index, query_kd_tree_index, query_kd_tree_self};
 use extendr_api::prelude::*;
 use extendr_api::Result;
 

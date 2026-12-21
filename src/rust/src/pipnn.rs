@@ -1,9 +1,9 @@
 //! PiPNN: a flat graph built from overlapping leaf partitions, one GEMM per
 //! leaf, HashPrune and a final RobustPrune. No beam searches during the build.
 
-use ann_search_rs::cpu::pipnn::PipnnParams;
-use ann_search_rs::prelude::parse_annsearch_verbosity;
-use ann_search_rs::{build_pipnn_index, query_pipnn_index, query_pipnn_self};
+use ann_search_cpu::pipnn::PipnnParams;
+use ann_search_cpu::prelude::parse_annsearch_verbosity;
+use ann_search_cpu::{build_pipnn_index, query_pipnn_index, query_pipnn_self};
 use extendr_api::prelude::*;
 use extendr_api::Result;
 

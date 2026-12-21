@@ -1,8 +1,8 @@
 //! NN-Descent: builds the kNN graph directly by iterative local join. The
 //! converged graph can be extracted without any search.
 
-use ann_search_rs::prelude::{parse_annsearch_verbosity, NNDescentKnnParams};
-use ann_search_rs::{
+use ann_search_cpu::prelude::{parse_annsearch_verbosity, NNDescentKnnParams};
+use ann_search_cpu::{
     build_knn_graph_nndescent, build_nndescent_index, extract_nndescent_knn, query_nndescent_index,
     query_nndescent_self,
 };

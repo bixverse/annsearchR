@@ -1,8 +1,8 @@
 //! HNSW: hierarchical navigable small world graph. `ef_search` is required;
 //! HNSW has no internal default to fall back on.
 
-use ann_search_rs::prelude::parse_annsearch_verbosity;
-use ann_search_rs::{build_hnsw_index, query_hnsw_index, query_hnsw_self};
+use ann_search_cpu::prelude::parse_annsearch_verbosity;
+use ann_search_cpu::{build_hnsw_index, query_hnsw_index, query_hnsw_self};
 use extendr_api::prelude::*;
 use extendr_api::Result;
 

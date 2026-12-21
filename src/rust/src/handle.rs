@@ -10,23 +10,22 @@
 //! list in [`ann_indices!`], so a new algorithm is one line there plus its own
 //! module.
 
-use ann_search_rs::cpu::annoy::AnnoyIndex;
-use ann_search_rs::cpu::ball_tree::BallTreeIndex;
-use ann_search_rs::cpu::exhaustive::ExhaustiveIndex;
-use ann_search_rs::cpu::hnsw::HnswIndex;
-use ann_search_rs::cpu::ivf::IvfIndex;
-use ann_search_rs::cpu::kd_forest::KdTreeIndex;
-use ann_search_rs::cpu::kmknn::KmknnIndex;
-use ann_search_rs::cpu::lsh::LSHIndex;
-use ann_search_rs::cpu::nndescent::NNDescent;
-use ann_search_rs::cpu::nsg::NsgIndex;
-use ann_search_rs::cpu::pipnn::PipnnIndex;
-use ann_search_rs::cpu::rnn_descent::RnnDescentIndex;
-use ann_search_rs::cpu::soar::SoarIndex;
-use ann_search_rs::cpu::vamana::VamanaIndex;
-use ann_search_rs::prelude::AnnSearchErrors;
-use ann_search_rs::serialise::IndexIo;
-use ann_search_rs::{load_index, save_index};
+use ann_search_core::serialise::{load_index, save_index, IndexIo};
+use ann_search_cpu::annoy::AnnoyIndex;
+use ann_search_cpu::ball_tree::BallTreeIndex;
+use ann_search_cpu::exhaustive::ExhaustiveIndex;
+use ann_search_cpu::hnsw::HnswIndex;
+use ann_search_cpu::ivf::IvfIndex;
+use ann_search_cpu::kd_forest::KdTreeIndex;
+use ann_search_cpu::kmknn::KmknnIndex;
+use ann_search_cpu::lsh::LSHIndex;
+use ann_search_cpu::nndescent::NNDescent;
+use ann_search_cpu::nsg::NsgIndex;
+use ann_search_cpu::pipnn::PipnnIndex;
+use ann_search_cpu::prelude::AnnSearchErrors;
+use ann_search_cpu::rnn_descent::RnnDescentIndex;
+use ann_search_cpu::soar::SoarIndex;
+use ann_search_cpu::vamana::VamanaIndex;
 use extendr_api::prelude::*;
 use extendr_api::{Error, Result};
 

@@ -46,8 +46,8 @@ plot_run <- function(sweep_file) {
   data.table::setorder(approx, library, method, recall)
 
   # direct label at the fastest point that clears the recall floor
-  # BiocNeighbors is a single point per panel and the only library in its role:
-  # the legend plus its own shape names it, a label would only collide
+  # BiocNeighbors is the only library in its role, so the legend names it. Its
+  # HNSW line sits on RcppHNSW's, where a label would only collide
   labels <- approx[
     role != "BiocNeighbors",
     .SD[which.max(qps)],
@@ -71,7 +71,7 @@ plot_run <- function(sweep_file) {
     ggplot2::geom_line(linewidth = 0.7) +
     ggplot2::geom_point(ggplot2::aes(size = role)) +
     ggplot2::scale_size_manual(
-      values = c("annsearchR" = 2.4, "CRAN package" = 2.4, "BiocNeighbors" = 4),
+      values = c("annsearchR" = 2.4, "CRAN package" = 2.4, "BiocNeighbors" = 3),
       guide = "none"
     ) +
     ggplot2::geom_text(
