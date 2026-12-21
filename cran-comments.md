@@ -35,6 +35,7 @@ without `tidy`.
 
 - GitHub Actions: Ubuntu (R release and devel, rustc stable and 1.90.0),
   macOS arm64 (R release), Windows (R release and devel).
+- win-builder: R-devel.
 - Local: macOS arm64, R 4.6.1.
 
 The installed size is 16.5 MB on macOS arm64, of which `libs` is 15.3 MB: the
